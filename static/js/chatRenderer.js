@@ -401,13 +401,22 @@ const TOOL_NARRATION_RE = /(?:The (?:result|output) shows?:?\s*)?-?\s*(?:stdout|
 // Model info: pricing (per 1M tokens) + context window length
 const MODEL_INFO = {
   // --- Anthropic ---
+  // Order matters: getModelInfo() returns the first substring hit, so list
+  // longer prefixes first. As of June 2026 — see
+  // https://docs.anthropic.com/en/docs/about-claude/models/overview
+  // Opus 4.6+ pricing dropped to $5/$25 and the window expanded to 1M.
+  // Sonnet 4.6 kept $3/$15 but went to 1M ctx. Haiku 4.5 is $1/$5 at 200k.
+  'claude-opus-4-8':      { input: 5.00,  output: 25.00, ctx: 1000000 },
+  'claude-opus-4-7':      { input: 5.00,  output: 25.00, ctx: 1000000 },
+  'claude-opus-4-6':      { input: 5.00,  output: 25.00, ctx: 1000000 },
+  'claude-opus-4-5':      { input: 5.00,  output: 25.00, ctx: 200000 },
+  'claude-opus-4-1':      { input: 15.00, output: 75.00, ctx: 200000 },
+  'claude-opus-4':        { input: 15.00, output: 75.00, ctx: 200000 },  // Opus 4.0 (deprecated)
+  'claude-sonnet-4-6':    { input: 3.00,  output: 15.00, ctx: 1000000 },
   'claude-sonnet-4-5':    { input: 3.00,  output: 15.00, ctx: 200000 },
-  'claude-sonnet-4-6':    { input: 3.00,  output: 15.00, ctx: 200000 },
-  'claude-sonnet-4':      { input: 3.00,  output: 15.00, ctx: 200000 },
-  'claude-opus-4':        { input: 15.00, output: 75.00, ctx: 200000 },
-  'claude-opus-4-6':      { input: 15.00, output: 75.00, ctx: 200000 },
-  'claude-haiku-4':       { input: 0.80,  output: 4.00,  ctx: 200000 },
-  'claude-haiku-3-5':     { input: 0.80,  output: 4.00,  ctx: 200000 },
+  'claude-sonnet-4':      { input: 3.00,  output: 15.00, ctx: 200000 },  // Sonnet 4.0 (deprecated)
+  'claude-haiku-4-5':     { input: 1.00,  output: 5.00,  ctx: 200000 },
+  // (claude-haiku-4 / claude-haiku-3-5 removed: never released / retired)
   'claude-3-5-sonnet':    { input: 3.00,  output: 15.00, ctx: 200000 },
   'claude-3-5-haiku':     { input: 0.80,  output: 4.00,  ctx: 200000 },
   'claude-3-opus':        { input: 15.00, output: 75.00, ctx: 200000 },

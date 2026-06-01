@@ -40,12 +40,22 @@ REQUEST_TIMEOUT = 5
 # Substring matching — use the shortest unique prefix so variants get caught.
 KNOWN_CONTEXT_WINDOWS = {
     # --- Anthropic ---
+    # Order matters: _lookup_known() returns the first substring hit, so put
+    # longer prefixes before shorter ones. As of June 2026 — see
+    # https://docs.anthropic.com/en/docs/about-claude/models/overview
+    # Opus 4.6+ and Sonnet 4.6 expanded to a 1M-token window; older 4.x
+    # generations and all Claude 3.x stayed at 200k.
+    'claude-opus-4-8': 1000000,
+    'claude-opus-4-7': 1000000,
+    'claude-opus-4-6': 1000000,
+    'claude-opus-4-5': 200000,
+    'claude-opus-4-1': 200000,
+    'claude-opus-4': 200000,            # Opus 4.0 (deprecated, retires 2026-06-15)
+    'claude-sonnet-4-6': 1000000,
     'claude-sonnet-4-5': 200000,
-    'claude-sonnet-4-6': 200000,
-    'claude-sonnet-4': 200000,
-    'claude-opus-4': 200000,
-    'claude-haiku-4': 200000,
-    'claude-haiku-3-5': 200000,
+    'claude-sonnet-4': 200000,          # Sonnet 4.0 (deprecated, retires 2026-06-15)
+    'claude-haiku-4-5': 200000,
+    # (claude-haiku-4 / claude-haiku-3-5 removed: never released / retired)
     'claude-3-5-sonnet': 200000,
     'claude-3-5-haiku': 200000,
     'claude-3-opus': 200000,
