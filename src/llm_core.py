@@ -149,10 +149,26 @@ def _set_cached_response(cache_key: str, response: str) -> None:
 
 # ── Anthropic native API adapter ──
 
+# Anthropic model IDs as of June 2026 — see
+# https://docs.anthropic.com/en/docs/about-claude/models/overview and the
+# deprecations page. Listed in rough "latest first" order so the UI's
+# default selection lands on a current model. Refresh whenever Anthropic
+# announces a new generation or retires an old one.
+#
+# For Opus 4.6+ and Sonnet 4.6+ the dateless form IS the pinned ID — no
+# separate dated alias exists. Older active models still have both.
+# Deprecated `claude-opus-4-20250514` / `claude-sonnet-4-20250514` retire
+# on 2026-06-15; intentionally omitted. `claude-haiku-3-5` retired
+# 2026-02-19; `claude-haiku-4` was never released.
 ANTHROPIC_MODELS = [
-    "claude-opus-4-20250514", "claude-opus-4",
-    "claude-sonnet-4-20250514", "claude-sonnet-4", "claude-sonnet-4-5-20250929", "claude-sonnet-4-5",
-    "claude-haiku-4-20250514", "claude-haiku-4", "claude-haiku-3-5-20241022", "claude-haiku-3-5",
+    "claude-opus-4-8",                                          # Opus 4.8
+    "claude-opus-4-7",                                          # Opus 4.7
+    "claude-opus-4-6",                                          # Opus 4.6
+    "claude-opus-4-5", "claude-opus-4-5-20251101",              # Opus 4.5
+    "claude-opus-4-1", "claude-opus-4-1-20250805",              # Opus 4.1
+    "claude-sonnet-4-6",                                        # Sonnet 4.6
+    "claude-sonnet-4-5", "claude-sonnet-4-5-20250929",          # Sonnet 4.5
+    "claude-haiku-4-5", "claude-haiku-4-5-20251001",            # Haiku 4.5
 ]
 
 
